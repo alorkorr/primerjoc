@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://crj5bpshhvvrl"]
+
+[ext_resource type="Script" uid="uid://cqe2lbp4if834" path="res://character_body_2d.gd" id="1_ykadk"]
+[ext_resource type="Texture2D" uid="uid://224t6hrje3s1" path="res://download-removebg-preview.png" id="2_0rulj"]
+[ext_resource type="PackedScene" uid="uid://doh10cnh4vbkp" path="res://projectil.tscn" id="3_m1qiq"]
+[ext_resource type="Script" uid="uid://oaukihkw8vto" path="res://label.gd" id="5_0rulj"]
+[ext_resource type="Texture2D" uid="uid://b00goxnglprx6" path="res://fondo negro.jpg" id="5_hh16e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rulj"]
+size = Vector2(19, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlc3i"]
+size = Vector2(32, 20)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ucppl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1qiq"]
+size = Vector2(20, 664)
+
+[node name="PARETS" type="Node2D" unique_id=1496142757]
+
+[node name="NAU" type="CharacterBody2D" parent="." unique_id=1676638941]
+position = Vector2(381, 790)
+script = ExtResource("1_ykadk")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="NAU" unique_id=1122637155]
+position = Vector2(-1.9073486e-06, 1.0000038)
+rotation = 1.5707964
+scale = Vector2(0.51442915, 0.4694873)
+texture = ExtResource("2_0rulj")
+
+[node name="hitbox1" type="CollisionShape2D" parent="NAU" unique_id=1992991486]
+position = Vector2(-11, 1)
+shape = SubResource("RectangleShape2D_0rulj")
+
+[node name="hitbox2" type="CollisionShape2D" parent="NAU" unique_id=1834833843]
+position = Vector2(15, 1)
+shape = SubResource("RectangleShape2D_jlc3i")
+
+[node name="Projectil" parent="." unique_id=1780437654 instance=ExtResource("3_m1qiq")]
+position = Vector2(1511, 135)
+disable_mode = 2
+
+[node name="BORDER DOWN" type="StaticBody2D" parent="." unique_id=1691154620]
+position = Vector2(93, 651)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BORDER DOWN" unique_id=1114788176]
+shape = SubResource("WorldBoundaryShape2D_ucppl")
+
+[node name="BORDER UP" type="StaticBody2D" parent="." unique_id=1195648906]
+position = Vector2(85, 0)
+rotation = 3.1415927
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BORDER UP" unique_id=1824118692]
+shape = SubResource("WorldBoundaryShape2D_ucppl")
+
+[node name="ELIMINADOR" type="StaticBody2D" parent="." unique_id=1549427727]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ELIMINADOR" unique_id=399435621]
+position = Vector2(0, 322)
+shape = SubResource("RectangleShape2D_m1qiq")
+
+[node name="FondoNegro" type="Sprite2D" parent="." unique_id=273217564]
+visibility_layer = 512
+z_index = -2
+position = Vector2(588, 325)
+scale = Vector2(6.093264, 4.527027)
+texture = ExtResource("5_hh16e")
+
+[node name="Label" type="Label" parent="." unique_id=1766893533]
+offset_left = 567.0
+offset_top = 57.0
+offset_right = 607.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 35
+text = "0"
+script = ExtResource("5_0rulj")
+
+[node name="Timer" type="Timer" parent="Label" unique_id=248807088]
+autostart = true
+
+[connection signal="timeout" from="Label/Timer" to="Label" method="_on_timer_timeout"]

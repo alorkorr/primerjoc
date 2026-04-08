@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://doh10cnh4vbkp"]
+
+[ext_resource type="Script" uid="uid://m8dvcru55dx2" path="res://projectil.gd" id="1_o0rct"]
+[ext_resource type="Script" uid="uid://g8k8cvc0w54" path="res://collision_shape_2d.gd" id="2_2ur3j"]
+[ext_resource type="Texture2D" uid="uid://dsl31jc4a0uq1" path="res://images-removebg-preview.png" id="2_r8jmq"]
+[ext_resource type="Script" uid="uid://g5pjsjcniqvr" path="res://meteorit.gd" id="3_o0rct"]
+[ext_resource type="Texture2D" uid="uid://c1d1b723i8qwv" path="res://EXPLOSION-removebg-preview.png" id="3_r8jmq"]
+[ext_resource type="Script" uid="uid://b7npayc6au7c8" path="res://explosio.gd" id="5_2ur3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykadk"]
+size = Vector2(190, 55)
+
+[node name="Projectil 1" type="Area2D" unique_id=1140201318]
+position = Vector2(2, 0)
+script = ExtResource("1_o0rct")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=388435876]
+position = Vector2(-5, -8.5)
+shape = SubResource("RectangleShape2D_ykadk")
+script = ExtResource("2_2ur3j")
+
+[node name="meteorit" type="Sprite2D" parent="." unique_id=1689248394]
+light_mask = 5
+visibility_layer = 5
+rotation = 0.75049156
+texture = ExtResource("2_r8jmq")
+script = ExtResource("3_o0rct")
+
+[node name="explosio" type="Sprite2D" parent="meteorit" unique_id=1757029084]
+visible = false
+rotation = -0.75049156
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_r8jmq")
+script = ExtResource("5_2ur3j")
+
+[node name="Timer" type="Timer" parent="." unique_id=2143269666]
+autostart = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=11303000]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
