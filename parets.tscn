@@ -57,6 +57,14 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BORDER UP" unique_id=1824118692]
 shape = SubResource("WorldBoundaryShape2D_ucppl")
 
+[node name="BORDER RIGHT" type="StaticBody2D" parent="." unique_id=2005915947]
+position = Vector2(1156, 0)
+rotation = 4.712389
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BORDER RIGHT" unique_id=1050930486]
+shape = SubResource("WorldBoundaryShape2D_ucppl")
+
 [node name="ELIMINADOR" type="StaticBody2D" parent="." unique_id=1549427727]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ELIMINADOR" unique_id=399435621]
